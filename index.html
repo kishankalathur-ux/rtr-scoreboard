@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RTR Scoreboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <div class="top-row">
+    <div class="team-column">
+      <button id="extraA">+1 Extra A</button>
+      <button id="dropA">Drop A</button>
+    </div>
+
+    <div class="center-panel">
+      <video id="cameraBack" autoplay playsinline></video>
+      <video id="cameraFront" autoplay playsinline></video>
+
+      <div id="mainDisplay">
+        <div class="team-info">
+          <span>Team A Extra Lives:</span>
+          <span id="extraLivesAText">0</span>
+        </div>
+        <div class="bar"><div id="extraLivesABar" class="bar-fill"></div></div>
+
+        <div class="team-info">
+          <span>Team B Extra Lives:</span>
+          <span id="extraLivesBText">0</span>
+        </div>
+        <div class="bar"><div id="extraLivesBBar" class="bar-fill"></div></div>
+      </div>
+
+      <div id="countdownDisplay">Ready</div>
+
+      <button id="settingsButton" class="settings-button">Settings ⚙️</button>
+    </div>
+
+    <div class="team-column">
+      <button id="extraB">+1 Extra B</button>
+      <button id="dropB">Drop B</button>
+    </div>
+  </div>
+
+  <div class="bottom-row">
+    <button id="broadcast">Broadcast data</button>
+    <button id="timeout">Timeout</button>
+    <button id="catch">Catch</button>
+    <button id="broadcastCamera">Broadcast camera</button>
+  </div>
+
+</div>
+
+<!-- Settings panel -->
+<div id="settingsPanel" class="overlay hidden">
+  <div class="overlay-content">
+    <h2>Camera Settings</h2>
+    <label><input type="radio" name="cameraMode" value="back" checked> Back camera only</label><br>
+    <label><input type="radio" name="cameraMode" value="front"> Front camera only</label><br>
+    <label><input type="radio" name="cameraMode" value="both"> Both cameras</label><br>
+    <label><input type="radio" name="cameraMode" value="external"> External camera (Bluetooth)</label>
+    <p class="note">External cameras are simulated here (UI only).</p>
+    <button id="closeSettings">Close</button>
+  </div>
+</div>
+
+<!-- Highlights overlay -->
+<div id="highlightsOverlay" class="overlay hidden">
+  <div id="highlightsStage" class="overlay-content overlay-fullscreen">
+
+    <div id="highlightsSplash" class="highlights-splash">
+      HIGHLIGHTS!!!
+    </div>
+
+    <div id="highlightsViews" class="hidden">
+      <div class="highlight-pane" id="rearPane">
+        <h3>Rear View</h3>
+        <video id="rearReplay" controls></video>
+        <div class="controls-row">
+          <button data-target="rearReplay" class="speed-btn" data-speed="0.5">0.5x</button>
+          <button data-target="rearReplay" class="speed-btn" data-speed="1">1x</button>
+          <button data-target="rearReplay" class="speed-btn" data-speed="2">2x</button>
+          <button data-target="rearReplay" class="zoom-in">Zoom +</button>
+          <button data-target="rearReplay" class="zoom-out">Zoom -</button>
+          <button data-target="rearReplay" class="fullscreen-btn">Fullscreen</button>
+        </div>
+      </div>
+
+      <div class="highlight-pane" id="frontPane">
+        <h3>Front View</h3>
+        <video id="frontReplay" controls></video>
+        <div class="controls-row">
+          <button data-target="frontReplay" class="speed-btn" data-speed="0.5">0.5x</button>
+          <button data-target="frontReplay" class="speed-btn" data-speed="1">1x</button>
+          <button data-target="frontReplay" class="speed-btn" data-speed="2">2x</button>
+          <button data-target="frontReplay" class="zoom-in">Zoom +</button>
+          <button data-target="frontReplay" class="zoom-out">Zoom -</button>
+          <button data-target="frontReplay" class="fullscreen-btn">Fullscreen</button>
+        </div>
+      </div>
+
+      <button id="closeHighlights">Close Highlights</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
